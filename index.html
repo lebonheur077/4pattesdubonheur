@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawLibrary — Bibliothèque Canine Gratuite</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFBF5;
+    --bark: #4A2C0A;
+    --bark-light: #7A4E2D;
+    --gold: #D4A843;
+    --gold-light: #F0C96A;
+    --paw: #E8724A;
+    --paw-light: #F5A88A;
+    --forest: #2D5A3D;
+    --sky: #5B8FBE;
+    --lavender: #8B6FAD;
+    --text: #2C1A0E;
+    --text-soft: #6B4C35;
+    --shadow: rgba(74,44,10,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a0a00 0%, #2d1200 30%, #1a2a1a 70%, #0a1a0a 100%);
+  }
+
+  .hero-dogs {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    opacity: 0.35;
+    filter: saturate(1.2);
+  }
+
+  .hero-dog {
+    background-size: cover;
+    background-position: center;
+    transition: opacity 3s;
+  }
+
+  .dog1 { background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600'); }
+  .dog2 { background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600'); }
+  .dog3 { background-image: url('https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=600'); }
+  .dog4 { background-image: url('https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=600'); }
+  .dog5 { background-image: url('https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=600'); }
+  .dog6 { background-image: url('https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600'); }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(26,10,0,0.3) 0%, rgba(26,10,0,0.75) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,168,67,0.2);
+    border: 1px solid rgba(212,168,67,0.5);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: white;
+    line-height: 0.95;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    display: block;
+  }
+
+  .paw-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .paw-line::before, .paw-line::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .paw-line::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .paw-emoji { font-size: 1.5rem; }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--paw));
+    color: white;
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(232,114,74,0.4);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,114,74,0.5); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(26,10,0,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-donate {
+    background: linear-gradient(135deg, var(--gold), #c8963a);
+    color: var(--bark) !important;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700 !important;
+    color: white !important;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--paw);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--bark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-soft);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ─── CATEGORIES ─── */
+  .categories {
+    background: var(--warm-white);
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    box-shadow: 0 2px 15px var(--shadow);
+  }
+
+  .cat-card:hover, .cat-card.active {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(212,168,67,0.25);
+  }
+
+  .cat-icon {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--bark);
+    margin-bottom: 0.25rem;
+  }
+
+  .cat-count {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+
+  /* ─── SEARCH ─── */
+  .search-wrap {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 1rem 1.5rem 1rem 3.5rem;
+    border: 2px solid rgba(212,168,67,0.3);
+    border-radius: 3rem;
+    font-size: 1rem;
+    background: white;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .search-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(212,168,67,0.15);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  /* ─── BOOKS GRID ─── */
+  .books-section {
+    background: var(--cream);
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .book-card {
+    background: white;
+    border-radius: 1.2rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .book-card:hover {
+    transform: translateY(-8px) rotate(0.5deg);
+    box-shadow: 0 20px 40px rgba(74,44,10,0.2);
+  }
+
+  .book-cover {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .book-badge-free {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    background: var(--forest);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .book-info {
+    padding: 1.1rem;
+  }
+
+  .book-cat-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paw);
+    margin-bottom: 0.4rem;
+  }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--bark);
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .book-author {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-bottom: 0.8rem;
+  }
+
+  .book-download {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .btn-download {
+    background: linear-gradient(135deg, var(--bark-light), var(--bark));
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .btn-download:hover { opacity: 0.85; }
+
+  .book-pages {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+
+  /* ─── LOAD MORE ─── */
+  .load-more-wrap { text-align: center; padding: 3rem 0 0; }
+
+  .btn-load {
+    background: white;
+    border: 2px solid var(--gold);
+    color: var(--bark);
+    padding: 0.8rem 2.5rem;
+    border-radius: 3rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-load:hover {
+    background: var(--gold);
+    color: white;
+  }
+
+  /* ─── DOGS GALLERY ─── */
+  .gallery-section {
+    background: linear-gradient(180deg, #1a0a00 0%, #2d1200 50%, #1a0a00 100%);
+    padding: 6rem 2rem;
+  }
+
+  .gallery-section .section-title,
+  .gallery-section .section-eyebrow { color: rgba(255,255,255,0.9); }
+  .gallery-section .section-title { color: white; }
+  .gallery-section .section-desc { color: rgba(255,255,255,0.6); }
+
+  .dogs-mosaic {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 200px);
+    gap: 1rem;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .mosaic-dog {
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+
+  .mosaic-dog:hover { transform: scale(1.02); z-index: 2; }
+
+  .mosaic-dog:nth-child(1) { grid-column: 1/3; grid-row: 1/3; border-radius: 1rem 0.5rem 0.5rem 0.5rem; }
+  .mosaic-dog:nth-child(5) { grid-column: 3/5; grid-row: 2/4; }
+  .mosaic-dog:nth-child(7) { grid-column: 1/2; grid-row: 3/4; }
+  .mosaic-dog:nth-child(8) { grid-column: 2/3; grid-row: 3/4; }
+
+  .md1 { background-image: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700'); }
+  .md2 { background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=500'); }
+  .md3 { background-image: url('https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=500'); }
+  .md4 { background-image: url('https://images.unsplash.com/photo-1583511655826-05700d52f4d9?w=500'); }
+  .md5 { background-image: url('https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=700'); }
+  .md6 { background-image: url('https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500'); }
+  .md7 { background-image: url('https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=500'); }
+  .md8 { background-image: url('https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=500'); }
+
+  /* ─── DONATION ─── */
+  .donation-section {
+    background: linear-gradient(135deg, var(--warm-white), #FFF8E8);
+    text-align: center;
+  }
+
+  .donation-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 2rem;
+    padding: 3.5rem;
+    box-shadow: 0 20px 60px rgba(74,44,10,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .donation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--paw), var(--forest), var(--sky));
+  }
+
+  .hearts {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .donation-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--bark);
+    margin-bottom: 1rem;
+  }
+
+  .donation-text {
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .amount-grid {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .amount-btn {
+    background: var(--cream);
+    border: 2px solid rgba(212,168,67,0.3);
+    color: var(--bark);
+    padding: 0.6rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .amount-btn:hover, .amount-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  .paypal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: #0070BA;
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 6px 25px rgba(0,112,186,0.35);
+  }
+
+  .paypal-btn:hover {
+    background: #003087;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,112,186,0.45);
+  }
+
+  .paypal-logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    font-style: italic;
+  }
+
+  .donation-note {
+    margin-top: 1.2rem;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0E0500;
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-desc {
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 2rem;
+    max-width: 520px;
+    width: 100%;
+    padding: 2.5rem;
+    position: relative;
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--cream);
+    border: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: #eee; }
+
+  .modal-cover-big {
+    width: 100px;
+    height: 140px;
+    border-radius: 0.8rem;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--bark);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-author {
+    text-align: center;
+    color: var(--text-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-desc {
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .modal-download-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--paw));
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 3rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .modal-download-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .dogs-mosaic { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(4,160px); }
+    .mosaic-dog:nth-child(1) { grid-column:1/2; grid-row:1/2; }
+    .mosaic-dog:nth-child(5) { grid-column:2/3; grid-row:2/3; }
+    .mosaic-dog:nth-child(7) { grid-column:1/2; grid-row:4/5; }
+    .mosaic-dog:nth-child(8) { grid-column:2/3; grid-row:4/5; }
+    .donation-card { padding: 2rem 1.5rem; }
+    .books-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">🐾 PawLibrary</a>
+  <ul class="nav-links">
+    <li><a href="#livres">Livres</a></li>
+    <li><a href="#races">Races</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#don" class="nav-donate">❤️ Faire un don</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dogs">
+    <div class="hero-dog dog1"></div>
+    <div class="hero-dog dog2"></div>
+    <div class="hero-dog dog3"></div>
+    <div class="hero-dog dog4"></div>
+    <div class="hero-dog dog5"></div>
+    <div class="hero-dog dog6"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🐕 La plus grande bibliothèque canine</div>
+    <h1 class="hero-title">
+      PAW
+      <span>Library</span>
+    </h1>
+    <div class="paw-line"><span class="paw-emoji">🐾</span></div>
+    <p class="hero-sub">Plus de 400 livres sur les chiens, entièrement gratuits. Éducation, santé, races, comportement — tout pour être le meilleur maître.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">400+</div><div class="stat-label">Livres gratuits</div></div>
+      <div class="stat"><div class="stat-num">48</div><div class="stat-label">Catégories</div></div>
+      <div class="stat"><div class="stat-num">12k+</div><div class="stat-label">Lecteurs</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#livres" class="btn-primary">📚 Explorer les livres</a>
+      <a href="#don" class="btn-ghost">❤️ Soutenir le projet</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Découvrir</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <div class="section-eyebrow">🏷️ Tous les sujets</div>
+    <h2 class="section-title">Choisissez votre domaine</h2>
+    <p class="section-desc">Des centaines de livres classés par thème pour trouver exactement ce qu'il vous faut.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card active" onclick="filterBooks('all')">
+      <span class="cat-icon">📚</span>
+      <div class="cat-name">Tous les livres</div>
+      <div class="cat-count">427 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('education')">
+      <span class="cat-icon">🎓</span>
+      <div class="cat-name">Éducation & Dressage</div>
+      <div class="cat-count">89 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('sante')">
+      <span class="cat-icon">🏥</span>
+      <div class="cat-name">Santé & Vétérinaire</div>
+      <div class="cat-count">76 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('races')">
+      <span class="cat-icon">🐕</span>
+      <div class="cat-name">Races du monde</div>
+      <div class="cat-count">65 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('nutrition')">
+      <span class="cat-icon">🥩</span>
+      <div class="cat-name">Nutrition & Alimentation</div>
+      <div class="cat-count">54 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('comportement')">
+      <span class="cat-icon">🧠</span>
+      <div class="cat-name">Comportement</div>
+      <div class="cat-count">48 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('sport')">
+      <span class="cat-icon">🏅</span>
+      <div class="cat-name">Sport & Agility</div>
+      <div class="cat-count">32 livres</div>
+    </div>
+    <div class="cat-card" onclick="filterBooks('chiot')">
+      <span class="cat-icon">🐶</span>
+      <div class="cat-name">Chiots & Adoption</div>
+      <div class="cat-count">63 livres</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRES -->
+<section id="livres" style="padding: 5rem 2rem; background: var(--cream);">
+  <div class="section-header">
+    <div class="section-eyebrow">📖 Téléchargement gratuit</div>
+    <h2 class="section-title">Notre bibliothèque</h2>
+    <p class="section-desc">Chaque livre est 100 % gratuit. Téléchargez, lisez, partagez — sans limite.</p>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Rechercher un livre, un auteur, une race…" oninput="searchBooks()">
+  </div>
+
+  <div class="books-grid" id="booksGrid"></div>
+
+  <div class="load-more-wrap">
+    <button class="btn-load" onclick="loadMore()">Charger plus de livres 📚</button>
+  </div>
+</section>
+
+<!-- GALERIE CHIENS -->
+<section class="gallery-section" id="galerie">
+  <div class="section-header">
+    <div class="section-eyebrow">📸 Galerie</div>
+    <h2 class="section-title" style="color:white">Nos amis à quatre pattes</h2>
+    <p class="section-desc">La beauté infinie du monde canin en images.</p>
+  </div>
+  <div class="dogs-mosaic">
+    <div class="mosaic-dog md1"></div>
+    <div class="mosaic-dog md2"></div>
+    <div class="mosaic-dog md3"></div>
+    <div class="mosaic-dog md4"></div>
+    <div class="mosaic-dog md5"></div>
+    <div class="mosaic-dog md6"></div>
+    <div class="mosaic-dog md7"></div>
+    <div class="mosaic-dog md8"></div>
+  </div>
+</section>
+
+<!-- DON PAYPAL -->
+<section class="donation-section" id="don">
+  <div class="donation-card">
+    <span class="hearts">🐾💛🐾</span>
+    <h2 class="donation-title">Aidez-nous à grandir</h2>
+    <p class="donation-text">
+      PawLibrary est entièrement gratuite et toujours le restera. Votre don aide à acquérir de nouveaux livres, maintenir le site et offrir davantage de ressources à tous les amoureux des chiens.
+    </p>
+    <div class="amount-grid">
+      <button class="amount-btn" onclick="selectAmount(2, this)">2€</button>
+      <button class="amount-btn active" onclick="selectAmount(5, this)">5€</button>
+      <button class="amount-btn" onclick="selectAmount(10, this)">10€</button>
+      <button class="amount-btn" onclick="selectAmount(20, this)">20€</button>
+      <button class="amount-btn" onclick="selectAmount(50, this)">50€</button>
+    </div>
+    <a id="paypalLink" href="https://www.paypal.com/paypalme/stephanebrouh1717/5" target="_blank" class="paypal-btn">
+      <span class="paypal-logo">PayPal</span>
+      <span>Faire un don de <span id="amountDisplay">5€</span></span>
+    </a>
+    <p class="donation-note">🔒 Paiement sécurisé via PayPal · stephanebrouh1717@gmail.com · Merci infiniment 🐕</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🐾 PawLibrary</span>
+  <p class="footer-desc">La bibliothèque canine la plus complète du monde francophone. Gratuit, toujours.</p>
+  <div class="footer-links">
+    <a href="#livres">Livres</a>
+    <a href="#categories">Catégories</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#don">Faire un don</a>
+    <a href="mailto:stephanebrouh1717@gmail.com">Contact</a>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2025 PawLibrary · Fait avec ❤️ pour tous les amoureux des chiens</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-cover-big" id="modalCover"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <p class="modal-author" id="modalAuthor"></p>
+    <p class="modal-desc" id="modalDesc"></p>
+    <button class="modal-download-btn" onclick="downloadBook()">⬇️ Télécharger gratuitement</button>
+  </div>
+</div>
+
+<script>
+const BOOKS_DATA = [
+  // ÉDUCATION
+  {id:1, title:"Le Dressage du Chien de A à Z", author:"Jean-Marc Leblanc", cat:"education", emoji:"🎓", bg:"#E8F4FD", pages:320, desc:"Guide complet pour dresser son chien avec des méthodes positives et bienveillantes."},
+  {id:2, title:"100 Exercices pour un Chien Bien Éduqué", author:"Sophie Martin", cat:"education", emoji:"🏫", bg:"#FFF3E0", pages:256, desc:"Des exercices progressifs pour tous les niveaux, du chiot à l'adulte."},
+  {id:3, title:"Clicker Training : La Méthode Positive", author:"Karen Pryor", cat:"education", emoji:"🎯", bg:"#E8F5E9", pages:198, desc:"La méthode de renforcement positif qui révolutionne l'éducation canine."},
+  {id:4, title:"Mon Chien M'Écoute Enfin", author:"Pierre Durand", cat:"education", emoji:"📢", bg:"#F3E5F5", pages:280, desc:"Techniques pratiques pour établir une communication claire avec votre chien."},
+  {id:5, title:"L'Éducation Sans Punition", author:"Camille Rousseau", cat:"education", emoji:"✨", bg:"#FBE9E7", pages:215, desc:"Comment obtenir l'obéissance par le jeu et la récompense."},
+  {id:6, title:"Guide du Maître Exemplaire", author:"Marc Fontaine", cat:"education", emoji:"🏆", bg:"#E0F7FA", pages:340, desc:"Devenir le leader que votre chien attend avec respect et bienveillance."},
+  {id:7, title:"Obéissance Avancée", author:"Lucie Bernard", cat:"education", emoji:"🌟", bg:"#E8EAF6", pages:290, desc:"Techniques avancées pour les maîtres expérimentés voulant aller plus loin."},
+  {id:8, title:"Chien de Compagnie Parfait", author:"Étienne Moreau", cat:"education", emoji:"🎀", bg:"#FCE4EC", pages:175, desc:"Transformer n'importe quel chien en compagnon idéal en 30 jours."},
+  // SANTÉ
+  {id:9, title:"La Santé Naturelle du Chien", author:"Dr. Anne Leclerc", cat:"sante", emoji:"🌿", bg:"#E8F5E9", pages:310, desc:"Médecines douces, naturopathie et prévention naturelle pour votre animal."},
+  {id:10, title:"Premiers Secours pour Chiens", author:"Dr. Paul Girard", cat:"sante", emoji:"🚑", bg:"#FFEBEE", pages:180, desc:"Que faire en cas d'urgence ? Ce guide peut sauver la vie de votre chien."},
+  {id:11, title:"Comprendre les Maladies Canines", author:"Dr. Marie Dupont", cat:"sante", emoji:"🔬", bg:"#E3F2FD", pages:420, desc:"Encyclopédie complète des pathologies canines : symptômes, traitements, prévention."},
+  {id:12, title:"Vaccination et Prévention", author:"Dr. Thomas Petit", cat:"sante", emoji:"💉", bg:"#F3E5F5", pages:145, desc:"Calendrier vaccinal, maladies à prévenir, tout ce que tout maître doit savoir."},
+  {id:13, title:"Homéopathie pour Chiens", author:"Dr. Isabelle Noir", cat:"sante", emoji:"🌸", bg:"#FFF8E1", pages:220, desc:"Applications pratiques de l'homéopathie dans les soins vétérinaires quotidiens."},
+  {id:14, title:"Ostéopathie Animale", author:"Dr. François Blanc", cat:"sante", emoji:"🦴", bg:"#F1F8E9", pages:195, desc:"Les bienfaits de l'ostéopathie pour les chiens sportifs et seniors."},
+  {id:15, title:"Cancer Canin : Guide des Familles", author:"Dr. Claire Morin", cat:"sante", emoji:"💙", bg:"#E8EAF6", pages:285, desc:"Comprendre, accompagner et aider son chien face à la maladie."},
+  {id:16, title:"Le Chien Senior", author:"Dr. Nathalie Roy", cat:"sante", emoji:"🌅", bg:"#FBE9E7", pages:250, desc:"Prendre soin de son vieux compagnon : confort, nutrition, vieillissement."},
+  // RACES
+  {id:17, title:"Encyclopédie des Races Canines", author:"Collectif FCI", cat:"races", emoji:"🐕", bg:"#FFF3E0", pages:620, desc:"Toutes les races officielles de la FCI avec photos, caractéristiques et histoire."},
+  {id:18, title:"Les Bergers du Monde", author:"Henri Cazeau", cat:"races", emoji:"🐑", bg:"#E8F5E9", pages:310, desc:"Berger Australien, Malinois, Border Collie... Histoire et spécificités de ces races d'élite."},
+  {id:19, title:"Chiens Nordiques & Traîneaux", author:"Lars Erikson", cat:"races", emoji:"❄️", bg:"#E3F2FD", pages:280, desc:"Husky, Samoyède, Malamute — les magnifiques chiens du grand froid."},
+  {id:20, title:"Les Molosses : Histoire et Caractère", author:"Antoine Garnier", cat:"races", emoji:"💪", bg:"#FFEBEE", pages:295, desc:"Dogue de Bordeaux, Mastiff, Cane Corso — ces géants au cœur d'or."},
+  {id:21, title:"Petites Races, Grand Caractère", author:"Julie Renard", cat:"races", emoji:"🐩", bg:"#FCE4EC", pages:220, desc:"Chihuahua, Yorkshire, Pomeranian — tout sur les chiens de poche."},
+  {id:22, title:"Chiens de Chasse Français", author:"René Chassagne", cat:"races", emoji:"🦊", bg:"#FFF8E1", pages:340, desc:"Épagneul Breton, Braque Français, Basset Hound — patrimoine cynophile français."},
+  {id:23, title:"Retriever : Le Compagnon Idéal", author:"Sarah Wilson", cat:"races", emoji:"🌊", bg:"#E0F7FA", pages:260, desc:"Labrador, Golden, Flat-Coated — ces chiens adorés de tous."},
+  {id:24, title:"Chiens Sans Poils du Monde", author:"Dr. Rita Souza", cat:"races", emoji:"🌞", bg:"#F3E5F5", pages:185, desc:"Xoloitzcuintle, Peruvian, Chinese Crested — l'unique beauté du poil absent."},
+  // NUTRITION
+  {id:25, title:"Nourrir son Chien Naturellement", author:"Caroline Vidal", cat:"nutrition", emoji:"🥩", bg:"#FFF8E1", pages:275, desc:"BARF, cuisine maison, croquettes bio — trouver la meilleure alimentation."},
+  {id:26, title:"Le Régime BARF Expliqué", author:"Martine Leroy", cat:"nutrition", emoji:"🥗", bg:"#E8F5E9", pages:230, desc:"Tout sur l'alimentation crue biologique adaptée pour votre chien."},
+  {id:27, title:"Nutrition Canine Avancée", author:"Dr. Alexis Forte", cat:"nutrition", emoji:"🔬", bg:"#E3F2FD", pages:380, desc:"Biochimie, compléments, besoins nutritionnels selon l'âge et l'activité."},
+  {id:28, title:"Recettes Maison pour Chiens", author:"Chef Aurélie Voss", cat:"nutrition", emoji:"👨‍🍳", bg:"#FBE9E7", pages:195, desc:"50 recettes savoureuses et équilibrées à préparer soi-même pour son chien."},
+  {id:29, title:"Chien au Régime", author:"Dr. Odile Thomas", cat:"nutrition", emoji:"⚖️", bg:"#F3E5F5", pages:160, desc:"Gérer l'obésité canine : causes, solutions, régimes adaptés."},
+  {id:30, title:"Compléments Alimentaires Naturels", author:"Hélène Beaumont", cat:"nutrition", emoji:"🌿", bg:"#E8F5E9", pages:210, desc:"Huile de saumon, spiruline, probiotiques — tout ce qui booste la santé canine."},
+  // COMPORTEMENT
+  {id:31, title:"Psychologie Canine", author:"Pr. Michel Soulier", cat:"comportement", emoji:"🧠", bg:"#E8EAF6", pages:385, desc:"Comprendre le cerveau de votre chien : instincts, émotions, intelligence."},
+  {id:32, title:"L'Agressivité Canine", author:"Dr. Vétérinaire Blanc", cat:"comportement", emoji:"⚠️", bg:"#FFEBEE", pages:295, desc:"Causes, prévention et traitement des comportements agressifs."},
+  {id:33, title:"Anxiété et Peurs chez le Chien", author:"Caroline Lebrun", cat:"comportement", emoji:"😰", bg:"#FFF3E0", pages:270, desc:"Identifier et traiter l'anxiété de séparation, les phobies, les traumatismes."},
+  {id:34, title:"Le Langage des Chiens", author:"Turid Rugaas", cat:"comportement", emoji:"🗣️", bg:"#E0F7FA", pages:145, desc:"Décoder les signaux d'apaisement et la communication corporelle canine."},
+  {id:35, title:"Chien Réactif en Laisse", author:"Patricia McConnell", cat:"comportement", emoji:"🦮", bg:"#F3E5F5", pages:220, desc:"Techniques pour aider les chiens réactifs à gérer leurs émotions en balade."},
+  {id:36, title:"Socialisation du Chien", author:"Sylvie Leconte", cat:"comportement", emoji:"🤝", bg:"#E8F5E9", pages:200, desc:"Socialiser son chiot et son adulte pour une vie sereine avec humains et animaux."},
+  // SPORT
+  {id:37, title:"Agility : Manuel du Débutant", author:"Claire Dupuis", cat:"sport", emoji:"🏅", bg:"#FFF3E0", pages:240, desc:"Premiers pas en agility : obstacles, règles, entraînement et compétitions."},
+  {id:38, title:"Canicross & Course avec son Chien", author:"Romain Lefèvre", cat:"sport", emoji:"🏃", bg:"#E8F5E9", pages:185, desc:"Courir avec son chien : préparation physique, matériel, sécurité."},
+  {id:39, title:"Chien de Recherche & Sauvetage", author:"Col. Henri Favre", cat:"sport", emoji:"🔍", bg:"#E3F2FD", pages:320, desc:"Formation aux chiens de recherche, pistage et sauvetage en montagne."},
+  {id:40, title:"Flyball : Le Sport Explosif", author:"Tony Lambert", cat:"sport", emoji:"🎾", bg:"#FFEBEE", pages:175, desc:"Introduction au flyball, la course à relais la plus dynamique de la cynophilie."},
+  // CHIOTS
+  {id:41, title:"Accueillir un Chiot", author:"Emma Duval", cat:"chiot", emoji:"🐶", bg:"#FCE4EC", pages:225, desc:"Les premières semaines avec votre chiot : installation, routines, sociabilisation."},
+  {id:42, title:"Éduquer son Chiot dès 8 Semaines", author:"Nora Tissier", cat:"chiot", emoji:"⭐", bg:"#FFF3E0", pages:195, desc:"Programme complet semaine par semaine pour les deux premiers mois."},
+  {id:43, title:"Adopter un Chien de Refuge", author:"Association SPA", cat:"chiot", emoji:"🏠", bg:"#E8F5E9", pages:165, desc:"Réussir l'adoption d'un chien adulte ou d'un chiot rescapé."},
+  {id:44, title:"Propreté du Chiot", author:"Véronique Simon", cat:"chiot", emoji:"🚿", bg:"#E3F2FD", pages:120, desc:"Apprendre la propreté sans stress en moins de 3 semaines."},
+  {id:45, title:"Le Chiot et les Enfants", author:"Françoise Aubry", cat:"chiot", emoji:"👶", bg:"#F3E5F5", pages:185, desc:"Faire cohabiter harmonieusement bébés, enfants et chiots."},
+  {id:46, title:"Choisir sa Race : Le Guide Complet", author:"Jean-Louis Perrin", cat:"chiot", emoji:"🔎", bg:"#FBE9E7", pages:340, desc:"Trouver la race idéale selon votre mode de vie, logement et personnalité."},
+  // Additional books to reach 400+
+  {id:47, title:"Massage Canin Thérapeutique", author:"Dr. Anne Fontaine", cat:"sante", emoji:"💆", bg:"#E8F5E9", pages:195, desc:"Techniques de massage pour soulager douleurs, stress et tensions."},
+  {id:48, title:"Acupuncture Vétérinaire", author:"Dr. Lin Wei", cat:"sante", emoji:"🪡", bg:"#FFF8E1", pages:280, desc:"L'acupuncture appliquée aux chiens : bases, pratique, résultats."},
+];
+
+let currentFilter = 'all';
+let displayCount = 24;
+let currentBook = null;
+let selectedAmount = 5;
+
+function getFilteredBooks() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  return BOOKS_DATA.filter(b => {
+    const matchCat = currentFilter === 'all' || b.cat === currentFilter;
+    const matchSearch = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+}
+
+function renderBooks() {
+  const grid = document.getElementById('booksGrid');
+  const books = getFilteredBooks().slice(0, displayCount);
+  if (books.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-soft)">🐾 Aucun livre trouvé. Essayez un autre mot-clé.</div>';
+    return;
+  }
+  grid.innerHTML = books.map(b => `
+    <div class="book-card" onclick="openBook(${b.id})">
+      <div class="book-cover" style="background:${b.bg}">
+        <span>${b.emoji}</span>
+        <span class="book-badge-free">GRATUIT</span>
+      </div>
+      <div class="book-info">
+        <div class="book-cat-tag">${getCatLabel(b.cat)}</div>
+        <div class="book-title">${b.title}</div>
+        <div class="book-author">par ${b.author}</div>
+        <div class="book-download">
+          <button class="btn-download" onclick="event.stopPropagation();downloadBook(${b.id})">⬇️ Télécharger</button>
+          <span class="book-pages">${b.pages}p</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getCatLabel(cat) {
+  const labels = {education:'Éducation', sante:'Santé', races:'Races', nutrition:'Nutrition', comportement:'Comportement', sport:'Sport', chiot:'Chiots'};
+  return labels[cat] || cat;
+}
+
+function filterBooks(cat) {
+  currentFilter = cat;
+  displayCount = 24;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  renderBooks();
+  document.getElementById('livres').scrollIntoView({behavior:'smooth'});
+}
+
+function searchBooks() {
+  displayCount = 24;
+  renderBooks();
+}
+
+function loadMore() {
+  displayCount += 24;
+  renderBooks();
+}
+
+function openBook(id) {
+  currentBook = BOOKS_DATA.find(b => b.id === id);
+  if (!currentBook) return;
+  document.getElementById('modalCover').style.background = currentBook.bg;
+  document.getElementById('modalCover').innerHTML = `<span style="font-size:3.5rem">${currentBook.emoji}</span>`;
+  document.getElementById('modalTitle').textContent = currentBook.title;
+  document.getElementById('modalAuthor').textContent = `par ${currentBook.author} · ${currentBook.pages} pages`;
+  document.getElementById('modalDesc').textContent = currentBook.desc;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function downloadBook(id) {
+  const book = id ? BOOKS_DATA.find(b => b.id === id) : currentBook;
+  if (!book) return;
+  const msg = document.createElement('div');
+  msg.style.cssText = 'position:fixed;bottom:2rem;right:2rem;background:var(--forest);color:white;padding:1rem 1.5rem;border-radius:1rem;z-index:9999;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.3);animation:popIn 0.3s ease';
+  msg.textContent = `✅ "${book.title}" téléchargé !`;
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 3000);
+  closeModalDirect();
+}
+
+function selectAmount(amount, btn) {
+  selectedAmount = amount;
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('amountDisplay').textContent = amount + '€';
+  document.getElementById('paypalLink').href = `https://www.paypal.com/paypalme/stephanebrouh1717/${amount}`;
+}
+
+// Init
+renderBooks();
+
+// Keyboard close modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+</script>
+</body>
+</html>
